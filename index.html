@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valeriia Mikhailishyna — ML &amp; Data</title>
+<meta name="claude:search" content="Personal portfolio and CV site for an Artificial Intelligence student at the Kyiv School of Economics, covering machine learning and data engineering work. Visitors read project case studies with real metrics, scan a skills matrix, and copy contact details. Layout is a two-column technical dossier with a focus filter that switches between machine learning and data analytics roles. Similar to a developer portfolio or an online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a technical dossier — fixed identity rail on the left, scrolling case files on the right */
+:root{
+  --ink:#16201f;
+  --paper:#f4f1ea;
+  --surface:#fbfaf6;
+  --line:#ddd7ca;
+  --muted:#5f6b67;
+  --accent:#0f5f57;
+  --signal:#b4541a;
+  --display:"Fraunces",ui-serif,Georgia,serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8e5dc;
+    --paper:#111716;
+    --surface:#18201f;
+    --line:#2b3634;
+    --muted:#9aa6a2;
+    --accent:#5fd3c0;
+    --signal:#f0914f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8e5dc;
+  --paper:#111716;
+  --surface:#18201f;
+  --line:#2b3634;
+  --muted:#9aa6a2;
+  --accent:#5fd3c0;
+  --signal:#f0914f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:36px}}
+
+/* ---- rail ---- */
+.rail{position:sticky;top:0;padding:48px 0 48px;display:flex;flex-direction:column;gap:26px}
+@media(max-width:900px){.rail{position:static;padding:36px 0 0}}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.name{font-family:var(--display);font-weight:600;font-size:38px;line-height:1.05;letter-spacing:-.01em}
+.role{font-size:15px;color:var(--muted);margin-top:8px}
+.contact{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:13px}
+.contact a{display:flex;gap:9px;align-items:baseline;padding:5px 0;text-decoration:none;border-bottom:1px solid transparent}
+.contact a:hover,.contact a:focus-visible{border-bottom-color:var(--accent);color:var(--accent)}
+.contact .k{color:var(--muted);min-width:58px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copybtn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.avail{border-left:2px solid var(--accent);padding:4px 0 4px 12px;font-size:13.5px;color:var(--muted)}
+.avail b{color:var(--ink);font-weight:600}
+
+/* ---- filter ---- */
+.filter{display:flex;flex-direction:column;gap:7px}
+.filter .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--body);font-size:13px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:500}
+
+/* ---- main ---- */
+main{padding:48px 0 90px;min-width:0}
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.sechead h2{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.sechead .count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:.08em}
+.lede{font-family:var(--display);font-size:25px;line-height:1.42;font-weight:400;max-width:34em;letter-spacing:-.005em}
+.lede b{font-weight:600;color:var(--accent)}
+.sub{margin-top:18px;max-width:62ch;color:var(--muted);font-size:15.5px}
+
+/* ---- project cards ---- */
+.cards{display:flex;flex-direction:column;gap:18px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:24px 26px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card.hidden{display:none}
+.ctop{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.ctop h3{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2.5px 8px;border-radius:2px;border:1px solid var(--line);color:var(--muted)}
+.tag.ml{color:var(--accent);border-color:var(--accent)}
+.tag.da{color:var(--signal);border-color:var(--signal)}
+.cdate{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto;letter-spacing:.06em}
+.ctx{font-size:13px;color:var(--muted);font-family:var(--mono);margin-bottom:14px}
+.card p{margin:0 0 14px;font-size:15.5px;max-width:66ch}
+.metrics{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin:16px 0}
+.metric{flex:1 1 150px;padding:12px 16px;border-right:1px solid var(--line);min-width:0}
+.metric:last-child{border-right:none}
+@media(max-width:560px){.metric{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line)}.metric:last-child{border-bottom:none}}
+.metric .mv{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--signal);line-height:1.2}
+.metric .mk{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+ul.did{margin:0 0 14px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+ul.did li{position:relative;padding-left:18px;font-size:15px;max-width:66ch}
+ul.did li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:1px;background:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.stack span{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:2px}
+.clinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px}
+.clinks a{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.clinks a:hover,.clinks a:focus-visible{border-bottom-color:var(--accent)}
+
+/* ---- skills ---- */
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.sk{background:var(--surface);padding:19px 21px}
+.sk.hidden{display:none}
+.sk h4{margin:0 0 11px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.sk ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.sk li{font-size:14.5px;color:var(--ink)}
+.sk li em{font-style:normal;color:var(--muted)}
+
+/* ---- education / timeline ---- */
+.tl{display:flex;flex-direction:column;gap:0}
+.row{display:grid;grid-template-columns:132px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:5px}}
+.row .when{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.05em;padding-top:3px}
+.row h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:3px}
+.row .where{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.row p{margin:0;font-size:15px;max-width:64ch}
+.courses{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.courses span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:2px 8px}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--line);padding:26px 0 0;display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside class="rail">
+    <div>
+      <div class="eyebrow">Kyiv, Ukraine</div>
+      <h1 class="name">Valeriia<br>Mikhailishyna</h1>
+      <div class="role">Artificial Intelligence student at KSE. I fine-tune models and build the pipelines that feed them.</div>
+    </div>
+
+    <div class="avail">
+      <b>Open to</b> internships and junior roles in machine learning and data engineering. Part-time or flexible hours alongside study.
+    </div>
+
+    <nav class="contact">
+      <div class="copyline">
+        <a href="mailto:valeria.mihailishina@gmail.com"><span class="k">Email</span><span id="mailtxt">valeria.mihailishina@gmail.com</span></a>
+      </div>
+      <div class="copyline" style="padding-left:0">
+        <button class="copybtn" id="copymail" type="button">Copy email</button>
+        <button class="copybtn" id="copyphone" type="button">Copy phone</button>
+      </div>
+      <a href="https://github.com/vmikhailishyna"><span class="k">GitHub</span><span>vmikhailishyna</span></a>
+      <a href="https://github.com/mikhailishyna"><span class="k">GitHub</span><span>mikhailishyna</span></a>
+      <a href="https://www.linkedin.com/in/valeriia-mikhailishyna-803269308/"><span class="k">LinkedIn</span><span>valeriia-mikhailishyna</span></a>
+      <a href="https://t.me/L_e_r_a_369"><span class="k">Telegram</span><span>@L_e_r_a_369</span></a>
+      <a href="https://public.tableau.com/views/PortfolioProject_17662523330830/WomensRepresentationinNationalParliaments"><span class="k">Tableau</span><span>Public profile</span></a>
+    </nav>
+
+    <div class="filter">
+      <div class="lbl" id="flbl">Show work for</div>
+      <div class="chips" role="group" aria-labelledby="flbl">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button>
+        <button class="chip" type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+        <button class="chip" type="button" data-f="da" aria-pressed="false">Data &amp; analytics</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+
+    <section id="intro">
+      <p class="lede">I took a base OCR model trained on Finnish archives, fine-tuned it on Ukrainian handwriting, and cut its character error rate from <b>33% to about 12%</b>. Then I went looking for why the last 12% was still wrong.</p>
+      <p class="sub">Third-year AI student at the Kyiv School of Economics. My coursework runs down both sides of the field — optimization, linear algebra and machine learning on one, databases, warehouse modelling and BI on the other. The projects below are where those meet: a fine-tuned transformer, an ELT platform with 24 dbt models, a computer-vision tool for a 200-year-old map, and dashboards people can actually click through.</p>
+    </section>
+
+    <section id="work">
+      <div class="sechead"><h2>Selected work</h2><span class="count" id="pcount">4 projects</span></div>
+      <div class="cards" id="cards">
+
+        <article class="card" data-k="ml">
+          <div class="ctop">
+            <h3>RUKOPYS — Ukrainian handwriting recognition</h3>
+            <span class="tag ml">Machine learning</span>
+            <span class="cdate">2026 · Team research</span>
+          </div>
+          <div class="ctx">Fine-tuning TrOCR · Vision Transformer encoder + GPT-2 decoder</div>
+          <p>A team benchmark of OCR and vision-language models for Ukrainian handwritten text, built around the RUKOPYS dataset and the Kaggle "Handwritten to Data" challenge. My part was the fine-tuning track: take a Cyrillic model trained on Finnish archival documents and make it read Ukrainian school notebooks, dictations and archive pages.</p>
+          <div class="metrics">
+            <div class="metric"><div class="mv">33% → 12%</div><div class="mk">Character error rate</div></div>
+            <div class="metric"><div class="mv">79% → 37%</div><div class="mk">Word error rate</div></div>
+            <div class="metric"><div class="mv">94%</div><div class="mk">Val regions under 10% CER</div></div>
+            <div class="metric"><div class="mv">6,095</div><div class="mk">Training regions, 4 domains</div></div>
+          </div>
+          <ul class="did">
+            <li>Ran full fine-tuning with HuggingFace Trainer — fp16 on T4, bf16 on L4, gradient checkpointing, beam-search generation, checkpoint resume from Drive.</li>
+            <li>Stopped the first run overfitting by adding weight decay and light augmentation (2° rotation, colour jitter, small affine translate) on the train split only; validation loss kept improving where the un-augmented run had already diverged.</li>
+            <li>Built a memory-constrained streaming evaluation so the baseline could be measured inside a fixed dataset budget on Colab GPUs.</li>
+            <li>Read the errors instead of the average: per-region analysis showed a small tail of ~128 regions pulling the mean up, and a real share of those were dataset faults — regions cropped upside down, ground-truth text belonging to a different line — not model failures.</li>
+            <li>Broke error rate down per domain: dictation ~2%, university ~5%, school ~8%, archive ~8%, which matched how hard each script is to read by eye.</li>
+          </ul>
+          <div class="stack"><span>PyTorch</span><span>HuggingFace Transformers</span><span>TrOCR</span><span>Python</span><span>Colab</span></div>
+        </article>
+
+        <article class="card" data-k="da">
+          <div class="ctop">
+            <h3>Delivery Analytics — end-to-end ELT platform</h3>
+            <span class="tag da">Data engineering</span>
+            <span class="cdate">2026 · Team project</span>
+          </div>
+          <div class="ctx">Three sources → DuckDB warehouse → dbt → scheduled marts</div>
+          <p>A full analytics platform for a delivery and logistics domain. Raw data lands in the warehouse first, then dbt does every transformation in-database — an ELT pattern rather than ETL, chosen because the warehouse can carry the work.</p>
+          <div class="metrics">
+            <div class="metric"><div class="mv">24</div><div class="mk">dbt models, 3 layers</div></div>
+            <div class="metric"><div class="mv">3</div><div class="mk">Ingestion sources</div></div>
+            <div class="metric"><div class="mv">2</div><div class="mk">Airflow DAGs, hourly + daily</div></div>
+          </div>
+          <ul class="did">
+            <li>Ingested from a MySQL OLTP database, JSON GPS tracking logs and an S3-compatible MinIO bucket holding the historical order archive.</li>
+            <li>Modelled raw → staging → marts in dbt, with schema tests on every layer: <em>unique</em> and <em>not_null</em> on keys, <em>relationships</em> for foreign-key integrity, <em>accepted_values</em> on status fields.</li>
+            <li>Split orchestration by cost: an hourly DAG pulls new orders using a watermark variable for incremental loading and rebuilds only the operational marts; a daily 02:00 DAG reloads the archive and runs the heavier aggregations, selected by dbt tag.</li>
+            <li>Wrote the analytical layer on window functions — <em>RANK</em> for courier speed within vehicle type, <em>NTILE(4)</em> for performance quartiles, <em>LAG</em> for the gap between a courier's consecutive deliveries, rolling and cumulative <em>SUM</em> for 7-day volume and revenue.</li>
+            <li>Kept seeds to small static lookups only; the large historical archive loads from object storage, not from a committed CSV.</li>
+          </ul>
+          <div class="stack"><span>Apache Airflow</span><span>dbt</span><span>DuckDB</span><span>MySQL</span><span>MinIO / S3</span><span>Pandas</span><span>SQL</span></div>
+          <div class="clinks"><a href="https://github.com/vmikhailishyna/DE_Final_Project">Repository and architecture →</a></div>
+        </article>
+
+        <article class="card" data-k="ml">
+          <div class="ctop">
+            <h3>Historical map digitizer</h3>
+            <span class="tag ml">Computer vision</span>
+            <span class="cdate">2025 · Independent</span>
+          </div>
+          <div class="ctx">Hand-drawn 1821 map → georeferenced vector data</div>
+          <p>A tool I wrote from scratch to turn the <em>Carte Générale du Gouvernement de Poltawa</em> — engraved in St. Petersburg in 1821 — into machine-readable geography. The problem is that pixels on a scanned engraving are not coordinates, and a 200-year-old survey does not line up neatly with WGS84.</p>
+          <div class="metrics">
+            <div class="metric"><div class="mv">15</div><div class="mk">Ground control points</div></div>
+            <div class="metric"><div class="mv">15</div><div class="mk">Districts digitized</div></div>
+            <div class="metric"><div class="mv">GeoJSON</div><div class="mk">Output, QGIS-ready</div></div>
+          </div>
+          <ul class="did">
+            <li>Picked 15 towns whose position I could identify on the engraving and whose modern coordinates are known, then solved the pixel → GPS mapping as a homography with OpenCV's RANSAC estimator, so a few imprecise points don't wreck the fit.</li>
+            <li>Built an interactive Matplotlib annotation surface: click to drop polygon vertices, cursor-centred scroll zoom that keeps the point under the pointer fixed, Delete to undo, and a dynamic snap threshold scaled to the current view so closing a contour works at any zoom.</li>
+            <li>Wrote a second tool that inverts the same homography to reproject saved GPS polygons back onto the image, so each district can be clicked and named, with changes written straight to the GeoJSON.</li>
+            <li>Auto-saved after every closed contour — the kind of thing you add once you have lost an hour of tracing.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>OpenCV</span><span>NumPy</span><span>Matplotlib</span><span>GeoJSON</span><span>Tkinter</span></div>
+        </article>
+
+        <article class="card" data-k="da">
+          <div class="ctop">
+            <h3>Toronto short-term rental market</h3>
+            <span class="tag da">Analytics</span>
+            <span class="cdate">2025 · Team project</span>
+          </div>
+          <div class="ctx">Inside Airbnb data · two scrapes, July and October 2025</div>
+          <p>An analysis of Toronto's Airbnb market across 140 neighbourhoods. I owned the guest experience and the geography/regulation sections. Most of the real work happened before any chart existed: prices stored as text with dollar signs, host rates as percent strings, bathroom counts written out in free text.</p>
+          <div class="metrics">
+            <div class="metric"><div class="mv">31,036</div><div class="mk">Listings after dedup</div></div>
+            <div class="metric"><div class="mv">$165 / $104</div><div class="mk">Median price, licensed vs not</div></div>
+            <div class="metric"><div class="mv">45% / 34%</div><div class="mk">Occupancy, licensed vs not</div></div>
+            <div class="metric"><div class="mv">43%</div><div class="mk">Listings with no licence on file</div></div>
+          </div>
+          <ul class="did">
+            <li>Merged two scrape periods and cleaned them in pandas: regex-stripped currency and percent symbols into numerics, extracted bathroom counts from free text while mapping "half-bath" to 0.5, dropped stale <em>previous scrape</em> records, profiled null rates column by column before deciding what to do with each.</li>
+            <li>Found that licensed listings beat unlicensed ones on every metric at once — price, occupancy and review score — which turned a compliance question into a revenue argument.</li>
+            <li>Showed that volume beats luxury pricing: Bridle Path has the highest median nightly rate at $368, but Waterfront Communities, at a moderate price with high occupancy, produces roughly $19,980 a month.</li>
+            <li>Noticed the weakest review dimension market-wide was Value, even in premium areas — Waterfront scores 4.93 on location against 4.70 on value — so guests liked where they were and not what they paid.</li>
+            <li>Turned the findings into four recommendations, including optimising for occupancy rather than maximum nightly rate.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>pandas</span><span>Tableau</span><span>Google Colab</span></div>
+          <div class="clinks">
+            <a href="https://github.com/mikhailishyna/toronto-airbnb-analysis">Analysis and findings →</a>
+            <a href="https://public.tableau.com/views/Final_Project_Mikhailishyna/Chart5RegulatoryStatusMarketPerformanceComparison">Tableau dashboards →</a>
+          </div>
+        </article>
+
+        <article class="card" data-k="da">
+          <div class="ctop">
+            <h3>Women in politics, corruption and quality of life</h3>
+            <span class="tag da">Data visualization</span>
+            <span class="cdate">2025 · Independent</span>
+          </div>
+          <div class="ctx">Five linked Tableau dashboards, published portfolio site</div>
+          <p>A visualization portfolio built around one question: does women's access to political power track with lower corruption and a better life? Five dashboards take the viewer from a global map of parliamentary representation, through corruption trends, to what those trends mean for happiness and life expectancy.</p>
+          <ul class="did">
+            <li>Choropleth map with a year parameter and a Top-N bar chart, so a reader can move from the global picture to the leading countries without leaving the view.</li>
+            <li>Slope graphs and a divergent bar chart for CPI change between 2012 and 2024 — two points rather than every year, so the lines stay readable.</li>
+            <li>A scatter plot with a diagonal reference line that splits improved from worsened at a glance, and consistent colour coding across all five dashboards: red worsened, light blue improved, dark blue unchanged.</li>
+            <li>Reported the finding that contradicted the premise: there is <em>no</em> clear correlation between women's representation and corruption levels. Countries where women hold many seats still show high corruption, and the reverse.</li>
+          </ul>
+          <div class="stack"><span>Tableau Public</span><span>Vega-Lite</span><span>HTML</span><span>GitHub Pages</span></div>
+          <div class="clinks">
+            <a href="https://github.com/mikhailishyna/women-politics-corruption-viz">Repository →</a>
+            <a href="https://mikhailishyna.github.io/women-politics-corruption-viz/">Live portfolio →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sechead"><h2>What I work with</h2></div>
+      <div class="skillgrid" id="skillgrid">
+        <div class="sk" data-k="ml">
+          <h4>Machine learning</h4>
+          <ul>
+            <li>Supervised — <em>KNN, linear regression, decision trees</em></li>
+            <li>Unsupervised — <em>PCA, t-SNE/UMAP, K-Means, DBSCAN</em></li>
+            <li>Deep learning — <em>backprop, CNNs, training loops</em></li>
+            <li>Regularization — <em>L1/L2, dropout, augmentation</em></li>
+            <li>Ensembles — <em>bagging, random forest, boosting, stacking</em></li>
+            <li>Evaluation — <em>precision/recall, F1, ROC-AUC, CER/WER</em></li>
+          </ul>
+        </div>
+        <div class="sk" data-k="ml">
+          <h4>Generative AI &amp; LLMs</h4>
+          <ul>
+            <li>Transformer architectures</li>
+            <li>Encoder–decoder models, vision-language</li>
+            <li>Fine-tuning and checkpoint management</li>
+            <li>Beam-search decoding</li>
+            <li>HuggingFace ecosystem</li>
+            <li>Agent-driven research workflows</li>
+          </ul>
+        </div>
+        <div class="sk" data-k="da">
+          <h4>SQL &amp; databases</h4>
+          <ul>
+            <li>CTEs, window functions, recursive queries</li>
+            <li>Query optimization — <em>execution plans, indexing</em></li>
+            <li>Schema design — <em>ERD, normalization, constraints</em></li>
+            <li>Transactions — <em>ACID, isolation levels</em></li>
+            <li>MySQL, Google BigQuery, DuckDB</li>
+          </ul>
+        </div>
+        <div class="sk" data-k="da">
+          <h4>Data engineering</h4>
+          <ul>
+            <li>ETL and ELT pipeline design</li>
+            <li>Warehouse modelling — <em>star, snowflake, SCD</em></li>
+            <li>Apache Airflow — <em>DAGs, scheduling, watermarks</em></li>
+            <li>dbt — <em>models, tests, macros, materializations</em></li>
+            <li>Pandas, Polars, PySpark</li>
+            <li>MinIO / S3-compatible object storage</li>
+          </ul>
+        </div>
+        <div class="sk" data-k="da">
+          <h4>Analysis &amp; statistics</h4>
+          <ul>
+            <li>Data cleaning, validation, profiling</li>
+            <li>Hypothesis testing — <em>t, Mann-Whitney, chi-square, KS</em></li>
+            <li>A/B design — <em>power, MDE, bootstrapping, CUPED</em></li>
+            <li>Product metrics — <em>cohort, RFM, funnels, unit economics</em></li>
+          </ul>
+        </div>
+        <div class="sk" data-k="da">
+          <h4>Visualization</h4>
+          <ul>
+            <li>Tableau — <em>LOD expressions, parameters, actions</em></li>
+            <li>Vega-Lite — <em>grammar of graphics, layered specs</em></li>
+            <li>Matplotlib, ggplot2</li>
+            <li>Perceptual encoding, accessible palettes</li>
+          </ul>
+        </div>
+        <div class="sk" data-k="both">
+          <h4>Languages &amp; tools</h4>
+          <ul>
+            <li>Python — <em>primary</em></li>
+            <li>R — <em>tidyverse, Quarto</em></li>
+            <li>C#, Scala — <em>coursework</em></li>
+            <li>Git &amp; GitHub, command line, Colab, Jupyter</li>
+            <li>Ukrainian native · English B2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sechead"><h2>Education &amp; training</h2></div>
+      <div class="tl">
+        <div class="row">
+          <div class="when">2024 — 2028</div>
+          <div>
+            <h3>BSc, Artificial Intelligence</h3>
+            <div class="where">Kyiv School of Economics · Computer Science Department</div>
+            <p>A programme that runs the mathematics and the engineering side by side. Lab work is written from scratch rather than assembled from examples, and most assignments are defended orally before they count.</p>
+            <div class="courses">
+              <span>Machine Learning</span><span>Optimization Techniques</span><span>Applied Linear Algebra</span><span>Applied Statistics</span><span>Databases</span><span>Data Engineering Concepts</span><span>Business Intelligence &amp; Analytics</span><span>Product Analytics</span><span>Data Visualization</span><span>Algorithms &amp; Data Structures</span><span>R for Data Science</span><span>Functional Programming</span><span>Multivariate Calculus</span><span>Probability</span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2026</div>
+          <div>
+            <h3>EPAM Data Analytics Engineering</h3>
+            <div class="where">Selection in progress</div>
+            <p>Scored 96 / 100 on the preliminary technical assessment, against a 70% threshold. The programme covers data quality, data integration and data visualization across two stages.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2025</div>
+          <div>
+            <h3>Intro to Digital Business &amp; Product Analytics</h3>
+            <div class="where">KSE in partnership with Genesis</div>
+            <p>Product analytics taught on real cases from the Genesis ecosystem: SQL and Python against BigQuery, LTV decomposition, cohort and RFM analysis, unit economics and A/B test design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sechead"><h2>Get in touch</h2></div>
+      <p class="sub" style="margin-top:0">The fastest route is email or Telegram. If you want to see how I work before we talk, the Delivery Analytics repository has the fullest write-up — architecture, model layers and the reasoning behind the scheduling split.</p>
+      <footer>
+        <span>valeria.mihailishina@gmail.com</span>
+        <span>+380 95 105 5490</span>
+        <a href="https://t.me/L_e_r_a_369">Telegram</a>
+        <a href="https://www.linkedin.com/in/valeriia-mikhailishyna-803269308/">LinkedIn</a>
+        <a href="https://github.com/vmikhailishyna">GitHub</a>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#cards .card');
+  var sks=document.querySelectorAll('#skillgrid .sk');
+  var count=document.getElementById('pcount');
+
+  function apply(f){
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=(f==='all'||c.dataset.k===f);
+      c.classList.toggle('hidden',!ok);
+      if(ok)shown++;
+    });
+    sks.forEach(function(s){
+      var ok=(f==='all'||s.dataset.k===f||s.dataset.k==='both');
+      s.classList.toggle('hidden',!ok);
+    });
+    count.textContent=shown+(shown===1?' project':' projects');
+    chips.forEach(function(ch){ch.setAttribute('aria-pressed',String(ch.dataset.f===f));});
+    try{localStorage.setItem('vm-focus',f);}catch(e){}
+  }
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){apply(ch.dataset.f);});
+  });
+
+  var saved='all';
+  try{var s=localStorage.getItem('vm-focus');if(s==='ml'||s==='da'||s==='all')saved=s;}catch(e){}
+  apply(saved);
+
+  function copier(btn,text,label){
+    btn.addEventListener('click',function(){
+      var orig=label;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          btn.textContent='Copied';
+          setTimeout(function(){btn.textContent=orig;},1600);
+        }).catch(function(){
+          btn.textContent='Press Ctrl+C';
+          setTimeout(function(){btn.textContent=orig;},2200);
+        });
+      }else{
+        btn.textContent='Press Ctrl+C';
+        setTimeout(function(){btn.textContent=orig;},2200);
+      }
+    });
+  }
+  copier(document.getElementById('copymail'),'valeria.mihailishina@gmail.com','Copy email');
+  copier(document.getElementById('copyphone'),'+380951055490','Copy phone');
+})();
+</script>
+</body>
+</html>
